@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta Pulso — Dr. Gustavo Pimpão | Ortopedia & Medicina da Dor</title>
+  <meta name="description" content="Proposta comercial personalizada Pulso Marketing para Dr. Gustavo Pimpão — Ortopedista em Taguatinga." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ── TOKENS PULSO ── */
+    :root {
+      --primary:       #2CB1BC;
+      --primary-dark:  #229DA7;
+      --primary-light: #5CC8D0;
+      --primary-hover: #33cfd3;
+      --midnight:      #102A43;
+      --muted:         #486581;
+      --bg:            #F7F9FC;
+      --surface:       rgba(247,249,252,0.85);
+      --border:        rgba(44,177,188,0.12);
+      --border-strong: rgba(44,177,188,0.25);
+      --radius:        12px;
+      --radius-lg:     20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; background: var(--bg); }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: var(--midnight);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Grid bg */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(44,177,188,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(44,177,188,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none; z-index: -1;
+    }
+
+    /* EEG Canvas */
+    #eeg-canvas {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+      opacity: 0.06;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    h1,h2,h3,h4,h5 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+
+    .label {
+      font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 5vw, 3rem);
+    }
+
+    section { position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(247,249,252,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 0;
+    }
+
+    nav .inner {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    nav img { height: 28px; }
+
+    .nav-cta {
+      background: var(--midnight);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.45rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--primary); }
+
+    /* ── HERO ── */
+    #hero {
+      padding: clamp(6rem, 14vw, 10rem) 0 clamp(4rem, 8vw, 7rem);
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(44,177,188,0.08);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.35rem 1rem;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-dot {
+      width: 6px; height: 6px;
+      background: var(--primary);
+      border-radius: 50%;
+      animation: blink 1.6s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    #hero h1 {
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      color: var(--midnight);
+      max-width: 820px;
+      margin-bottom: 1.25rem;
+    }
+
+    #hero h1 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--muted);
+      max-width: 580px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--midnight);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 10px;
+      font-size: 1rem; font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--primary); transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1.5px solid var(--border-strong);
+      color: var(--midnight);
+      text-decoration: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 10px;
+      font-size: 1rem; font-weight: 600;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ── CARD BASE ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(8px);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+    }
+
+    /* ── SECTION HEADERS ── */
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto clamp(2.5rem, 6vw, 4rem);
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: var(--midnight);
+      margin-top: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-top: 0.75rem;
+      line-height: 1.7;
+    }
+
+    /* ── SEPARATOR ── */
+    .sep {
+      padding: clamp(4rem, 9vw, 7rem) 0;
+    }
+
+    /* ── RECAP ── */
+    #recap { padding: clamp(3rem, 8vw, 6rem) 0; background: rgba(44,177,188,0.03); }
+
+    .recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .recap-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(8px);
+    }
+
+    .recap-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: rgba(44,177,188,0.12);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .recap-icon svg { width: 18px; height: 18px; color: var(--primary); stroke: var(--primary); }
+
+    .recap-item h4 { font-size: 0.9rem; color: var(--midnight); margin-bottom: 0.2rem; }
+    .recap-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── DIAGNÓSTICO ── */
+    #diagnostico { padding: clamp(4rem, 9vw, 7rem) 0; }
+
+    .diag-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 720px) { .diag-grid { grid-template-columns: 1fr; } }
+
+    .diag-card {
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid;
+    }
+
+    .diag-card.problem {
+      background: rgba(220,38,38,0.04);
+      border-color: rgba(220,38,38,0.15);
+    }
+
+    .diag-card.solution {
+      background: rgba(44,177,188,0.05);
+      border-color: var(--border-strong);
+    }
+
+    .diag-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .diag-card.problem h3 { color: #dc2626; }
+    .diag-card.solution h3 { color: var(--primary-dark); }
+
+    .diag-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .diag-list li {
+      display: flex; align-items: flex-start; gap: 0.5rem;
+      font-size: 0.92rem; color: var(--muted);
+    }
+
+    .diag-list li::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      flex-shrink: 0; margin-top: 0.45em;
+    }
+
+    .diag-card.problem .diag-list li::before { background: #dc2626; }
+    .diag-card.solution .diag-list li::before { background: var(--primary); }
+
+    /* ── BENCHMARK ── */
+    #benchmark { padding: clamp(4rem, 9vw, 7rem) 0; background: rgba(44,177,188,0.03); }
+
+    .bench-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .bench-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .bench-num {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+      letter-spacing: -0.03em;
+    }
+
+    .bench-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .bench-note {
+      font-size: 0.75rem;
+      color: var(--primary);
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    /* ── MÉTODO ── */
+    #metodo { padding: clamp(4rem, 9vw, 7rem) 0; }
+
+    .metodo-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .metodo-steps::before {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--primary), rgba(44,177,188,0));
+    }
+
+    .step {
+      display: flex; align-items: flex-start; gap: 1.5rem;
+      padding: 1.75rem 0;
+    }
+
+    .step-num {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: var(--midnight);
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem;
+      position: relative; z-index: 1;
+    }
+
+    .step-body h4 { font-size: 1.05rem; margin-bottom: 0.35rem; color: var(--midnight); }
+    .step-body p { font-size: 0.9rem; color: var(--muted); max-width: 560px; line-height: 1.6; }
+
+    /* ── LP PREVIEW ── */
+    #lp-preview { padding: clamp(4rem, 9vw, 7rem) 0; background: rgba(44,177,188,0.03); }
+
+    .browser-frame {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(16,42,67,0.12);
+    }
+
+    .browser-bar {
+      background: #f0f0f0;
+      padding: 0.6rem 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .browser-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+
+    .browser-url {
+      background: #fff;
+      border-radius: 6px;
+      padding: 0.2rem 0.75rem;
+      font-size: 0.75rem;
+      color: #666;
+      flex: 1;
+      font-family: monospace;
+    }
+
+    .lp-mockup {
+      width: 100%;
+      min-height: 500px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* LP Hero mockup */
+    .lp-hero {
+      background: linear-gradient(135deg, #102A43 0%, #1a3a58 100%);
+      padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3rem);
+      text-align: center;
+    }
+
+    .lp-hero .lp-badge {
+      display: inline-block;
+      background: rgba(44,177,188,0.2);
+      border: 1px solid rgba(44,177,188,0.4);
+      color: var(--primary-light);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .lp-hero h2 {
+      color: #fff;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .lp-hero p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .lp-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.65rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .lp-section {
+      padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .lp-section h3 {
+      font-size: 1rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.7rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .lp-section-title {
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: var(--midnight);
+      margin-bottom: 0.5rem;
+    }
+
+    .lp-prova {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+
+    .lp-proof-chip {
+      background: rgba(44,177,188,0.08);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+      color: var(--primary-dark);
+      font-weight: 500;
+    }
+
+    .lp-wireframe-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .lp-wireframe-block {
+      background: rgba(44,177,188,0.05);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ── POSTS PREVIEW ── */
+    #posts-preview { padding: clamp(4rem, 9vw, 7rem) 0; }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 600px) { .posts-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .post-card {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    .post-bg {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .post-bg-1 { background: linear-gradient(135deg, #102A43, #1e3f60); }
+    .post-bg-2 { background: linear-gradient(135deg, #229DA7, #1a7a82); }
+    .post-bg-3 { background: linear-gradient(135deg, #0f2233, #2CB1BC); }
+    .post-bg-4 { background: linear-gradient(135deg, #1a3a58, #2CB1BC33); }
+    .post-bg-5 { background: linear-gradient(135deg, #102A43, #486581); }
+    .post-bg-6 { background: linear-gradient(135deg, #229DA7, #102A43); }
+
+    .post-tag {
+      font-size: 0.55rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--primary-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .post-title {
+      font-size: 0.7rem; font-weight: 700; color: #fff;
+      line-height: 1.3;
+    }
+
+    .post-pulse {
+      width: 100%; margin-top: 0.5rem;
+    }
+
+    .post-pulse svg { width: 100%; height: 20px; }
+
+    /* ── PLANOS ── */
+    #planos { padding: clamp(4rem, 9vw, 7rem) 0; background: rgba(44,177,188,0.03); }
+
+    .planos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .plano-card {
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.75rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex; flex-direction: column;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .plano-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(16,42,67,0.1); }
+
+    .plano-card.featured {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, rgba(44,177,188,0.06), var(--surface));
+      box-shadow: 0 0 0 1px var(--primary), 0 12px 40px rgba(44,177,188,0.15);
+    }
+
+    .plano-badge {
+      position: absolute; top: -0.75rem; left: 50%; transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .plano-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .plano-price {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 700;
+      color: var(--midnight);
+      letter-spacing: -0.03em;
+    }
+
+    .plano-price span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .plano-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0.75rem 0 1.25rem;
+      line-height: 1.5;
+    }
+
+    .plano-features {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.55rem;
+      flex: 1;
+    }
+
+    .plano-features li {
+      display: flex; align-items: flex-start; gap: 0.5rem;
+      font-size: 0.87rem; color: var(--midnight);
+    }
+
+    .feat-check {
+      width: 16px; height: 16px; flex-shrink: 0;
+      color: var(--primary); stroke: var(--primary);
+      margin-top: 0.1em;
+    }
+
+    .plano-cta {
+      display: block;
+      margin-top: 1.75rem;
+      text-align: center;
+      padding: 0.75rem;
+      border-radius: 10px;
+      font-weight: 700; font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .plano-card.featured .plano-cta {
+      background: var(--midnight); color: #fff;
+    }
+    .plano-card.featured .plano-cta:hover { background: var(--primary); }
+
+    .plano-card:not(.featured) .plano-cta {
+      border: 1.5px solid var(--border-strong); color: var(--midnight);
+    }
+    .plano-card:not(.featured) .plano-cta:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ── FAQ ── */
+    #faq { padding: clamp(4rem, 9vw, 7rem) 0; }
+
+    .faq-list {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 1.1rem 1.5rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--midnight);
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: '+';
+      font-size: 1.3rem;
+      color: var(--primary);
+      font-weight: 300;
+      transition: transform 0.2s;
+    }
+
+    details[open] summary::after { transform: rotate(45deg); }
+
+    .faq-body {
+      padding: 0 1.5rem 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── PRÓXIMOS PASSOS ── */
+    #proximos { padding: clamp(4rem, 9vw, 7rem) 0; background: rgba(44,177,188,0.03); }
+
+    .passos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .passo {
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .passo-num {
+      width: 44px; height: 44px;
+      background: var(--midnight);
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      margin: 0 auto 1rem;
+    }
+
+    .passo h4 { font-size: 0.95rem; margin-bottom: 0.35rem; }
+    .passo p { font-size: 0.82rem; color: var(--muted); }
+
+    /* ── CTA FINAL ── */
+    #cta-final {
+      padding: clamp(5rem, 10vw, 8rem) 0;
+      background: var(--midnight);
+      position: relative; overflow: hidden;
+    }
+
+    #cta-final::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(44,177,188,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #cta-final .container { position: relative; text-align: center; }
+
+    #cta-final h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    #cta-final p {
+      color: rgba(255,255,255,0.65);
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-cards {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;
+    }
+
+    .cta-card {
+      display: flex; align-items: center; gap: 0.75rem;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 1rem 1.5rem;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .cta-card:hover { background: rgba(44,177,188,0.18); border-color: var(--primary); }
+
+    .cta-card-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: rgba(44,177,188,0.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cta-card-icon svg { width: 20px; height: 20px; stroke: var(--primary-light); }
+
+    .cta-main-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 1rem 2.5rem;
+      border-radius: 12px;
+      font-size: 1.1rem; font-weight: 700;
+      transition: background 0.2s, transform 0.15s;
+      margin-bottom: 2rem;
+    }
+    .cta-main-btn:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a1e2e;
+      padding: 2rem 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    footer .inner {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+
+    footer img { height: 22px; opacity: 0.7; }
+    footer p { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+    /* ── ANIMATIONS base ── */
+    .fade-up { opacity: 0; transform: translateY(28px); }
+    .fade-in { opacity: 0; }
+    .scale-in { opacity: 0; transform: scale(0.95); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      .lp-wireframe-row { grid-template-columns: 1fr; }
+      .posts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EEG Canvas (Pulso signature) -->
+  <canvas id="eeg-canvas"></canvas>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container inner">
+      <img src="https://jarvis.pulso.marketing/deliverables/DES-865/pulso-logo.svg" alt="Pulso Marketing" onerror="this.style.display='none'; this.nextSibling.style.display='block';" />
+      <span style="display:none; font-weight:700; color:#2CB1BC; font-size:1.1rem;">Pulso</span>
+      <a href="#planos" class="nav-cta">Ver Planos</a>
+    </div>
+  </nav>
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SEÇÃO 1: HERO                          -->
+  <!-- ─────────────────────────────────────── -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-tag fade-in">
+        <span class="hero-dot"></span>
+        Proposta exclusiva · Dr. Gustavo Pimpão
+      </div>
+
+      <h1 class="fade-up">
+        Você aparece no Google<br />
+        para quem busca ortopedista<br />
+        em Taguatinga —<br />
+        <em>e sabe exatamente quanto custou.</em>
+      </h1>
+
+      <p class="hero-sub fade-up">
+        Auditamos seus 2 sites (ortopedistaaguasclaras.com.br + ortopedistataguatinga.com),
+        seu Instagram @gustavoapimpao e seus 40+ convênios — e montamos um plano para quem
+        já investiu R$ 3k/mês em tráfego sem resultado. SEO local consolidado + Google Ads
+        + dashboard semanal com CAC real. Sem relatório que não diz nada.
+      </p>
+
+      <div class="hero-actions fade-up">
+        <a href="#planos" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="2 12 6 12 8 8 12 16 14 10 16 12 22 12"/></svg>
+          Ver planos e investimento
+        </a>
+        <a href="#recap" class="btn-outline">O que foi combinado →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SEÇÃO 2: RECAP DA CONVERSA            -->
+  <!-- ─────────────────────────────────────── -->
+  <!-- SEÇÃO 1.5: AUDITORIA RÁPIDA (dados reais do scraping)  -->
+  <!-- ─────────────────────────────────────── -->
+  <section id="auditoria" style="background:rgba(16,42,67,0.03);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 0;">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="label">Auditoria Pulso</span>
+        <h2>Sua estrutura digital hoje</h2>
+        <p>Antes de qualquer proposta, fizemos uma auditoria da sua presença digital. Aqui está o que encontramos.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2.5rem;">
+
+        <div class="fade-up" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <span style="font-size:1.5rem;">🌐</span>
+            <h4 style="color:var(--midnight);font-size:1rem;font-weight:600;">Presença Web</h4>
+          </div>
+          <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;">
+            <strong style="color:#e05252;">⚠ 2 sites separados</strong> —
+            ortopedistaaguasclaras.com.br e ortopedistataguatinga.com.
+            Autoridade SEO dividida: o Google não sabe qual domínio ranquear para "ortopedista Taguatinga".
+          </p>
+        </div>
+
+        <div class="fade-up" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <span style="font-size:1.5rem;">📋</span>
+            <h4 style="color:var(--midnight);font-size:1rem;font-weight:600;">Convênios</h4>
+          </div>
+          <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;">
+            <strong style="color:var(--primary-dark);">✓ 40+ convênios ativos</strong> —
+            GDF Saúde, Saúde Petrobras, Saúde Caixa, Pró-Saúde TJDFT, Câmara dos Deputados, STF-Med...
+            Demanda real existe. Falta visibilidade para capturá-la.
+          </p>
+        </div>
+
+        <div class="fade-up" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <span style="font-size:1.5rem;">📱</span>
+            <h4 style="color:var(--midnight);font-size:1rem;font-weight:600;">Instagram</h4>
+          </div>
+          <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;">
+            <strong>@gustavoapimpao</strong> — perfil existe mas sem estratégia de autoridade.
+            Potencial para modelo vitrine: posts de joelho, LCA, menisco e medicina esportiva
+            já são temas do seu blog (20+ artigos publicados).
+          </p>
+        </div>
+
+        <div class="fade-up" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <span style="font-size:1.5rem;">📞</span>
+            <h4 style="color:var(--midnight);font-size:1rem;font-weight:600;">WhatsApp & Contato</h4>
+          </div>
+          <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;">
+            Número principal: <strong>(61) 99123-6212</strong>.
+            <strong style="color:#e05252;">⚠ Múltiplos atendimentos</strong> —
+            MHP e outras clínicas com WhatsApps distintos = lead se perde.
+            Pulso centraliza e automatiza com IA.
+          </p>
+        </div>
+
+        <div class="fade-up" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <span style="font-size:1.5rem;">📝</span>
+            <h4 style="color:var(--midnight);font-size:1rem;font-weight:600;">Blog & Conteúdo</h4>
+          </div>
+          <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;">
+            <strong style="color:var(--primary-dark);">✓ 20+ artigos publicados</strong> sobre joelho:
+            LCA, menisco, artrose, ortotripsia, medicina esportiva...
+            Base de conteúdo sólida — basta otimizar SEO e transformar em posts vitrine.
+          </p>
+        </div>
+
+        <div class="fade-up" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <span style="font-size:1.5rem;">🏥</span>
+            <h4 style="color:var(--midnight);font-size:1rem;font-weight:600;">Credenciais</h4>
+          </div>
+          <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;">
+            <strong style="color:var(--primary-dark);">✓ CRM 22173 · RQE 18534</strong> — Ortopedista + Traumatologista.
+            Membro Titular SBOT. Especialista em Cirurgia do Joelho, Medicina Esportiva e Ortotripsia.
+            Quase 10 anos de experiência. Credenciais fortes — pouco exploradas no digital.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────── -->
+  <section id="recap">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="label">O que você nos contou</span>
+        <h2>Entendemos o que está em jogo</h2>
+        <p>Não somos mais uma agência que manda relatório bonito e some. Aqui está o que ouvimos de você — e o que nos comprometemos a resolver.</p>
+      </div>
+
+      <div class="recap-grid">
+        <div class="recap-item fade-up">
+          <div class="recap-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <div>
+            <h4>"Não apareço no Google"</h4>
+            <p>Pacientes buscando ortopedista em Taguatinga não te encontram. A Pulso resolve isso com SEO local + campanhas Google Ads otimizadas para plano de saúde.</p>
+          </div>
+        </div>
+
+        <div class="recap-item fade-up">
+          <div class="recap-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </div>
+          <div>
+            <h4>"Invisto R$ 3.000 e não sei o retorno"</h4>
+            <p>Três agências. Sem relatório de ROI. A partir de agora: dashboard semanal toda segunda com CAC, impressões, cliques e conversões reais.</p>
+          </div>
+        </div>
+
+        <div class="recap-item fade-up">
+          <div class="recap-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </div>
+          <div>
+            <h4>"Não quero virar médico blogueiro"</h4>
+            <p>Modelo vitrine: 9 posts estratégicos criados pela Pulso a cada 3 meses. Você só aprova. Zero gravação, zero rotina de conteúdo.</p>
+          </div>
+        </div>
+
+        <div class="recap-item fade-up">
+          <div class="recap-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <h4>"WhatsApp fragmentado e secretária lenta"</h4>
+            <p>Centralizamos o atendimento com automação de IA — não um botão de opções, mas um fluxo inteligente que agenda sem perder lead.</p>
+          </div>
+        </div>
+
+        <div class="recap-item fade-up">
+          <div class="recap-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h4>Indicação do Eduardo → preço especial</h4>
+            <p>Por ser indicação direta, você tem acesso ao valor intermediário com o nível de entrega completo. Nada escondido na proposta abaixo.</p>
+          </div>
+        </div>
+
+        <div class="recap-item fade-up">
+          <div class="recap-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div>
+            <h4>"Quero resultado rápido no Google"</h4>
+            <p>Atendendo plano de saúde, a demanda já existe. Nas primeiras 2 semanas de campanha ativa: estabilidade de tráfego e chamadas no WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SEÇÃO 3: DIAGNÓSTICO                  -->
+  <!-- ─────────────────────────────────────── -->
+  <section id="diagnostico">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="label">Diagnóstico</span>
+        <h2>Por que as outras agências falharam</h2>
+        <p>Ortopedia + plano de saúde tem dinâmica própria. Quem trata igual a uma clínica estética vai errar sempre.</p>
+      </div>
+
+      <div class="diag-grid">
+        <div class="diag-card problem fade-up">
+          <h3>🔴 O que está errado agora</h3>
+          <ul class="diag-list">
+            <li><strong>2 sites separados</strong> (ortopedistaaguasclaras.com.br + ortopedistataguatinga.com) — autoridade SEO dividida, Google não sabe qual ranquear</li>
+            <li>Tráfego pago sem SEO local consolidado = custo alto, resultado instável</li>
+            <li>Sem relatório de ROI = R$ 3.000/mês investidos sem saber o retorno</li>
+            <li>Site com layout antigo (WordPress) = taxa de conversão baixa em mobile</li>
+            <li>Instagram (@gustavoapimpao) sem estratégia de autoridade em ortopedia</li>
+          </ul>
+        </div>
+
+        <div class="diag-card solution fade-up">
+          <h3>🟢 O que a Pulso faz diferente</h3>
+          <ul class="diag-list">
+            <li>Consolidação dos 2 sites em 1 presença digital forte = SEO Taguatinga + Águas Claras juntos</li>
+            <li>Google Ads + SEO para "ortopedista plano de saúde Taguatinga" — demanda já existe, só capturar</li>
+            <li>Dashboard semanal: CAC, CPL, ROAS, cliques — toda segunda-feira (fim do R$ 3k às cegas)</li>
+            <li>Centralização do WhatsApp (61) 99123-6212 + automação IA — lead não cai mais por lentidão</li>
+            <li>Modelo vitrine: 9 posts ortopedia/joelho/medicina esportiva a cada 3 meses — você aprova, Pulso cria</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SEÇÃO 4: BENCHMARK PULSO              -->
+  <!-- ─────────────────────────────────────── -->
+  <section id="benchmark">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="label">Benchmark Pulso · Ortopedia</span>
+        <h2>Números reais da nossa carteira</h2>
+        <p>Dados internos de clientes ortopedistas ativos na Pulso. O Dr. Gustavo atende 40+ convênios (GDF Saúde, Saúde Petrobras, Saúde Caixa, Pró-Saúde...) — demanda orgânica garantida, falta visibilidade.</p>
+      </div>
+
+      <div class="bench-grid">
+        <div class="bench-card fade-up">
+          <span class="bench-num">R$ 21–51</span>
+          <p class="bench-label">Custo por lead (CPL)<br/>Ortopedia via Google Ads</p>
+          <p class="bench-note">↑ Benchmark interno Pulso</p>
+        </div>
+        <div class="bench-card fade-up">
+          <span class="bench-num">2 sem.</span>
+          <p class="bench-label">Para estabilização de tráfego<br/>Plano de saúde + Google</p>
+          <p class="bench-note">↑ Média da carteira</p>
+        </div>
+        <div class="bench-card fade-up">
+          <span class="bench-num">R$ 2,5–3×</span>
+          <p class="bench-label">Retorno por R$ 1 investido<br/>Projeção conservadora</p>
+          <p class="bench-note">↑ Com consulta plano de saúde</p>
+        </div>
+        <div class="bench-card fade-up">
+          <span class="bench-num">9 posts</span>
+          <p class="bench-label">Produzidos pela Pulso<br/>A cada 3 meses (vitrine)</p>
+          <p class="bench-note">↑ Sem esforço do médico</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SEÇÃO 5: COMO TRABALHAMOS             -->
+  <!-- ─────────────────────────────────────── -->
+  <section id="metodo">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="label">Método Pulso</span>
+        <h2>4 pilares que os outros ignoram</h2>
+        <p>A maioria das agências faz só tráfego. A Pulso fecha o ciclo completo: paciente te encontra, entra em contato, agenda e você sabe o custo exato.</p>
+      </div>
+
+      <div class="metodo-steps">
+        <div class="step fade-up">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h4>Captação: Google te encontra primeiro</h4>
+            <p>SEO local + GMB + Google Ads segmentado por especialidade e região. Quem busca "ortopedista Taguatinga plano de saúde" vê você. Resultado mensurável em 2 semanas.</p>
+          </div>
+        </div>
+
+        <div class="step fade-up">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h4>Conteúdo vitrine: autoridade sem esforço</h4>
+            <p>9 posts estratégicos por trimestre. Criados por IA + design Pulso, revisados por você em 5 minutos. Instagram passa a ser sua vitrine de autoridade, não um fardo.</p>
+          </div>
+        </div>
+
+        <div class="step fade-up">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h4>Atendimento: lead não se perde mais</h4>
+            <p>WhatsApp centralizado com automação inteligente — não botões fixos. O paciente é qualificado e direcionado para agenda sem depender da secretária estar disponível.</p>
+          </div>
+        </div>
+
+        <div class="step fade-up">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h4>Relatório semanal: você decide com dados</h4>
+            <p>Toda segunda-feira: CAC, CPL, cliques, conversões, ROAS. Você investe sabendo o que retorna. Chega de adivinhar se o marketing está funcionando.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SEÇÃO 6: PREVIEW LP PROVISÓRIA        -->
+  <!-- ─────────────────────────────────────── -->
+  <section id="lp-preview">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="label">Preview · Landing Page</span>
+        <h2>Sua página de conversão</h2>
+        <p>Wireframe estrutural da LP que a Pulso construirá para você. Arquitetura Calil: cada seção tem um job — do problema ao "quero marcar consulta".</p>
+      </div>
+
+      <div class="browser-frame fade-up">
+        <div class="browser-bar">
+          <div class="browser-dot" style="background:#ff5f56"></div>
+          <div class="browser-dot" style="background:#ffbd2e"></div>
+          <div class="browser-dot" style="background:#27c93f"></div>
+          <div class="browser-url">ortopedistataguatinga.com.br — versão Pulso [em construção]</div>
+        </div>
+
+        <div class="lp-mockup">
+          <!-- LP Hero -->
+          <div class="lp-hero">
+            <div class="lp-badge">Ortopedista Especialista em Joelho · Taguatinga Norte, DF</div>
+            <h2>Dor no joelho ou lesão?<br/>Agende sua consulta com Dr. Gustavo.</h2>
+            <p>Atendimento pelo plano de saúde. CRM 22173 · Taguatinga Norte & Águas Claras, DF.<br/>(61) 99123-6212 — Seg a Sex, 08h–18h</p>
+            <a href="#" class="lp-btn">Agendar pelo WhatsApp →</a>
+          </div>
+
+          <!-- LP Prova social -->
+          <div class="lp-section" style="border-bottom:1px solid var(--border);">
+            <h3>Por que nos escolhem</h3>
+            <p class="lp-section-title">Estrutura de provas sociais</p>
+            <div class="lp-prova">
+              <div class="lp-proof-chip">✓ 40+ convênios (GDF, Petrobras, Caixa...)</div>
+              <div class="lp-proof-chip">✓ ~10 anos de experiência em ortopedia</div>
+              <div class="lp-proof-chip">✓ Especialista em Joelho · CRM 22173</div>
+              <div class="lp-proof-chip">✓ Membro Titular SBOT</div>
+            </div>
+          </div>
+
+          <!-- LP Problema/Solução -->
+          <div class="lp-wireframe-row" style="padding:1.5rem;">
+            <div class="lp-wireframe-block">
+              <strong style="display:block;color:var(--midnight);margin-bottom:0.4rem;">Problema</strong>
+              Dor que limita sua rotina, espera longa, sem diagnóstico claro
+            </div>
+            <div class="lp-wireframe-block">
+              <strong style="display:block;color:var(--primary-dark);margin-bottom:0.4rem;">Solução</strong>
+              Consulta especializada, diagnóstico rápido, plano de tratamento real
+            </div>
+          </div>
+
+          <!-- LP Autoridade -->
+          <div class="lp-section" style="border-top:1px solid var(--border); background:rgba(16,42,67,0.03);">
+            <h3>Autoridade</h3>
+            <p class="lp-section-title">Dr. Gustavo Lima Almeida Pimpão — Ortopedista, Traumatologista e Especialista em Cirurgia do Joelho</p>
+            <p style="font-size:0.82rem;color:var(--muted);">CRM 22173 · RQE 18534 · Membro Titular SBOT · Formação completa: Grad + Residência + Especialização</p>
+          </div>
+
+          <!-- LP CTA final -->
+          <div class="lp-section" style="text-align:center; background:rgba(44,177,188,0.05); border-top:1px solid var(--border);">
+            <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">CTA de conversão</p>
+            <a href="#" class="lp-btn" style="background:var(--midnight);">Agendar agora pelo WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <p style="text-align:center;font-size:0.8rem;color:var(--muted);margin-top:1rem;">
+        * Posts 1-5 baseados em temas reais do blog do Dr. Gustavo. Post 6 = depoimento real a incluir no onboarding.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SEÇÃO 7: PREVIEW POSTS                -->
+  <!-- ─────────────────────────────────────── -->
+  <section id="posts-preview">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="label">Preview · Instagram Vitrine</span>
+        <h2>9 posts por trimestre. Você só aprova.</h2>
+        <p>Modelo vitrine: posts estratégicos criados pela Pulso para gerar autoridade em ortopedia e medicina da dor — sem exigir produção de vídeo ou rotina pesada do médico.</p>
+      </div>
+
+      <div class="posts-grid fade-up">
+        <div class="post-card">
+          <div class="post-bg post-bg-1">
+            <div class="post-tag">Educativo</div>
+            <div class="post-title">Lesão do LCA: quando é preciso operar?</div>
+            <div class="post-pulse">
+              <svg viewBox="0 0 100 20"><polyline points="0,10 15,10 20,4 25,16 30,8 35,12 40,10 60,10 65,3 70,17 75,10 100,10" fill="none" stroke="#2CB1BC" stroke-width="1.5"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-bg post-bg-2">
+            <div class="post-tag">Especialidade</div>
+            <div class="post-title">Dor no joelho ao agachar: causas e tratamento</div>
+            <div class="post-pulse">
+              <svg viewBox="0 0 100 20"><polyline points="0,10 20,10 25,6 30,14 35,10 50,10 55,2 60,18 65,10 100,10" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-bg post-bg-3">
+            <div class="post-tag">FAQ</div>
+            <div class="post-title">Ortopedista em Taguatinga — plano de saúde aceito</div>
+            <div class="post-pulse">
+              <svg viewBox="0 0 100 20"><polyline points="0,10 30,10 35,5 40,15 45,8 50,12 55,10 100,10" fill="none" stroke="rgba(44,177,188,0.8)" stroke-width="1.5"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-bg post-bg-4">
+            <div class="post-tag">Local</div>
+            <div class="post-title">Lesão do menisco: sintomas e recuperação</div>
+            <div class="post-pulse">
+              <svg viewBox="0 0 100 20"><polyline points="0,10 10,10 15,7 20,13 25,10 40,10 45,4 50,16 55,10 100,10" fill="none" stroke="#5CC8D0" stroke-width="1.5"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-bg post-bg-5">
+            <div class="post-tag">Autoridade</div>
+            <div class="post-title">Ortotripsia (ondas de choque): quando indicar?</div>
+            <div class="post-pulse">
+              <svg viewBox="0 0 100 20"><polyline points="0,10 25,10 30,3 35,17 40,10 55,10 60,6 65,14 70,10 100,10" fill="none" stroke="rgba(44,177,188,0.6)" stroke-width="1.5"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-bg post-bg-6">
+            <div class="post-tag">Depoimento</div>
+            <div class="post-title">Dr. Gustavo Pimpão — sua história de recuperação</div>
+            <div class="post-pulse">
+              <svg viewBox="0 0 100 20"><polyline points="0,10 15,10 20,5 25,15 30,10 50,10 55,3 60,17 65,10 100,10" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p style="text-align:center;font-size:0.82rem;color:var(--muted);margin-top:1.5rem;">
+        Posts com identidade visual personalizada do consultório. Aprovação em 5 minutos pelo WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SEÇÃO 8: PLANOS                       -->
+  <!-- ─────────────────────────────────────── -->
+  <section id="planos">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="label">Investimento</span>
+        <h2>Escolha o plano certo para sua meta</h2>
+        <p>Todos incluem onboarding, integração de domínio, e suporte direto. Sem fidelidade no primeiro mês — você vê resultado antes de comprometer.</p>
+      </div>
+
+      <div class="planos-grid">
+        <!-- Plano Entrada -->
+        <div class="plano-card fade-up">
+          <p class="plano-name">Entrada</p>
+          <div class="plano-price">R$ 2.500 <span>/mês</span></div>
+          <p class="plano-desc">Para começar com presença local e tráfego básico.</p>
+          <ul class="plano-features">
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              Google Ads (campanha ortopedia)
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              SEO local + GMB otimizado
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              Dashboard semanal (CAC + cliques)
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              6 posts/trimestre (vitrine)
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              Suporte WhatsApp (horário comercial)
+            </li>
+          </ul>
+          <a href="https://wa.me/5561991465706?text=Quero%20saber%20mais%20sobre%20o%20plano%20Entrada%20para%20Dr.%20Gustavo%20Pimp%C3%A3o" class="plano-cta" target="_blank" rel="noopener">
+            Quero este plano
+          </a>
+        </div>
+
+        <!-- Plano Marketing (featured) -->
+        <div class="plano-card featured fade-up">
+          <div class="plano-badge">⭐ Recomendado para você</div>
+          <p class="plano-name">Marketing</p>
+          <div class="plano-price">R$ 3.500 <span>/mês</span></div>
+          <p class="plano-desc">Cobre todas as soluções que o Dr. Gustavo precisa agora. Captação + conteúdo + automação.</p>
+          <ul class="plano-features">
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              Tudo do plano Entrada
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              Meta Ads (Facebook + Instagram)
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              9 posts/trimestre (vitrine completa)
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              Automação WhatsApp com IA
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              Landing page de conversão (Pulso)
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              Centralização de domínio + WhatsApp
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              Reunião mensal de resultados
+            </li>
+          </ul>
+          <a href="https://wa.me/5561991465706?text=Quero%20fechar%20o%20plano%20Marketing%20para%20Dr.%20Gustavo%20Pimp%C3%A3o" class="plano-cta" target="_blank" rel="noopener">
+            Fechar agora
+          </a>
+        </div>
+
+        <!-- Plano Premium -->
+        <div class="plano-card fade-up">
+          <p class="plano-name">Premium</p>
+          <div class="plano-price">R$ 5.500 <span>/mês</span></div>
+          <p class="plano-desc">Solução completa para escalar múltiplas clínicas e criar marca forte de especialista.</p>
+          <ul class="plano-features">
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              Tudo do plano Marketing
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              Gestão dos 3 perfis de clínica
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              Produção de vídeos curtos (Reels)
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              Funil de e-mail marketing
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              Gestão de reputação (reviews Google)
+            </li>
+            <li>
+              <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              CS dedicado + reunião quinzenal
+            </li>
+          </ul>
+          <a href="https://wa.me/5561991465706?text=Quero%20saber%20mais%20sobre%20o%20plano%20Premium%20para%20Dr.%20Gustavo%20Pimp%C3%A3o" class="plano-cta" target="_blank" rel="noopener">
+            Quero este plano
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SEÇÃO 9: FAQ + PRÓXIMOS PASSOS        -->
+  <!-- ─────────────────────────────────────── -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="label">Perguntas frequentes</span>
+        <h2>Suas objeções, respondidas</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="fade-up">
+          <summary>Já contratei 3 agências e não tive resultado. Por que a Pulso seria diferente?</summary>
+          <div class="faq-body">
+            A maioria das agências entrega apenas tráfego pago isolado — sem SEO local, sem automação de atendimento, sem relatório de CAC real. A Pulso fecha o ciclo: captação → conteúdo → automação → relatório semanal. Você sabe quanto custou cada paciente. Se não entregar resultado, não faz sentido continuar — e você tem isso por escrito na proposta.
+          </div>
+        </details>
+
+        <details class="fade-up">
+          <summary>Tenho que gravar vídeos ou aparecer muito nas redes sociais?</summary>
+          <div class="faq-body">
+            Não. O modelo vitrine existe justamente para resolver isso. A Pulso produz 9 posts estratégicos por trimestre usando design + IA. Você recebe pelo WhatsApp para aprovação rápida — 5 minutos e está aprovado. Sem rotina de gravação, sem pressão de conteúdo diário.
+          </div>
+        </details>
+
+        <details class="fade-up">
+          <summary>Quanto tempo para ver os primeiros resultados no Google?</summary>
+          <div class="faq-body">
+            Para tráfego pago (Google Ads), estabilização em 2 semanas — porque você atende plano de saúde, a demanda já existe, precisamos só aparecer para quem busca. Para SEO orgânico, os resultados são progressivos ao longo de 3-4 meses.
+          </div>
+        </details>
+
+        <details class="fade-up">
+          <summary>Como funciona o dashboard semanal?</summary>
+          <div class="faq-body">
+            Todo domingo/segunda você recebe um relatório no WhatsApp com: CAC (custo por aquisição), CPL (custo por lead), número de cliques, conversões, e ROAS das campanhas ativas. Sem PDF genérico — números acionáveis que você usa para decidir onde aumentar ou ajustar o investimento.
+          </div>
+        </details>
+
+        <details class="fade-up">
+          <summary>O que acontece com meu domínio e WhatsApp atual?</summary>
+          <div class="faq-body">
+            A Pulso assume a parte técnica: transferência de domínio no Registro.br, unificação dos WhatsApps em um único número Business com automação. Você não precisa fazer nada — apenas nos dar acesso nos primeiros dias de onboarding.
+          </div>
+        </details>
+
+        <details class="fade-up">
+          <summary>Há fidelidade ou contrato mínimo?</summary>
+          <div class="faq-body">
+            Não exigimos fidelidade no primeiro mês. Você fecha, a Pulso entrega o onboarding e os primeiros resultados — e aí você decide sobre continuidade com mais informação. A partir do segundo mês, trabalhamos com contrato trimestral (que garante continuidade e preço travado).
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Próximos Passos -->
+  <section id="proximos">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="label">Próximos passos</span>
+        <h2>Fechar hoje, resultado em 2 semanas</h2>
+        <p>Processo enxuto. Sem burocracia desnecessária.</p>
+      </div>
+
+      <div class="passos-grid">
+        <div class="passo fade-up">
+          <div class="passo-num">1</div>
+          <h4>Confirmar proposta</h4>
+          <p>Escolher o plano e enviar mensagem no WhatsApp da Pulso</p>
+        </div>
+        <div class="passo fade-up">
+          <div class="passo-num">2</div>
+          <h4>Onboarding técnico</h4>
+          <p>Acesso ao GMB, domínio, Meta e WhatsApp — equipe Pulso assume tudo</p>
+        </div>
+        <div class="passo fade-up">
+          <div class="passo-num">3</div>
+          <h4>Campanha no ar</h4>
+          <p>Google Ads ativo com segmentação ortopedia + Taguatinga em até 48h</p>
+        </div>
+        <div class="passo fade-up">
+          <div class="passo-num">4</div>
+          <h4>Primeiro relatório</h4>
+          <p>Dashboard na primeira segunda-feira após ativação — você vê os números</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SEÇÃO 10: CTA FINAL                   -->
+  <!-- ─────────────────────────────────────── -->
+  <section id="cta-final">
+    <div class="container">
+      <h2>Pronto para aparecer no Google<br/>e saber quanto custa cada paciente?</h2>
+      <p>A conversa com o Guilherme foi só o início. A reunião de CS vai te mostrar os bastidores — casos reais de ortopedia, automações funcionando ao vivo.</p>
+
+      <a href="https://wa.me/5561991465706?text=Quero%20fechar%20a%20proposta%20para%20o%20Dr.%20Gustavo%20Pimp%C3%A3o" class="cta-main-btn" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Confirmar proposta pelo WhatsApp
+      </a>
+
+      <div class="cta-cards">
+        <a href="https://wa.me/5561991465706" class="cta-card" target="_blank" rel="noopener">
+          <div class="cta-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.7rem;color:rgba(255,255,255,0.5);margin-bottom:0.15rem;">WhatsApp direto</div>
+            (61) 99146-5706
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/pulsomarketing/" class="cta-card" target="_blank" rel="noopener">
+          <div class="cta-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.7rem;color:rgba(255,255,255,0.5);margin-bottom:0.15rem;">Instagram</div>
+            @pulsomarketing
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container inner">
+      <img src="https://jarvis.pulso.marketing/deliverables/DES-865/pulso-logo-white.svg" alt="Pulso Marketing" onerror="this.style.display='none';this.nextSibling.style.display='block';" />
+      <span style="display:none;color:rgba(255,255,255,0.5);font-weight:700;">Pulso</span>
+      <p>© 2026 Pulso Marketing · Proposta exclusiva para Dr. Gustavo Pimpão · Confidencial</p>
+    </div>
+  </footer>
+
+  <script>
+    // ── EEG Canvas ──
+    const canvas = document.getElementById('eeg-canvas');
+    const ctx = canvas.getContext('2d');
+    let animFrame;
+    let offset = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function drawEEG() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const w = canvas.width, h = canvas.height;
+      const numLines = 4;
+      for (let l = 0; l < numLines; l++) {
+        const y = (h / (numLines + 1)) * (l + 1);
+        ctx.beginPath();
+        ctx.strokeStyle = '#2CB1BC';
+        ctx.lineWidth = 1;
+        let x = 0;
+        while (x < w) {
+          const seg = (x + offset * (1 + l * 0.15)) % 180;
+          if (seg < 120) {
+            ctx.lineTo(x, y);
+          } else if (seg < 130) {
+            ctx.lineTo(x, y - 20 * Math.sin((seg - 120) / 10 * Math.PI));
+          } else if (seg < 140) {
+            ctx.lineTo(x, y + 35 * Math.sin((seg - 130) / 10 * Math.PI));
+          } else if (seg < 155) {
+            ctx.lineTo(x, y - 15 * Math.sin((seg - 140) / 15 * Math.PI));
+          } else {
+            ctx.lineTo(x, y);
+          }
+          x += 2;
+        }
+        ctx.stroke();
+      }
+      offset += 0.5;
+      animFrame = requestAnimationFrame(drawEEG);
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    drawEEG();
+
+    // ── GSAP ScrollTrigger ──
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Fade in on load
+    gsap.fromTo('.fade-in', { opacity: 0 }, { opacity: 1, duration: 0.8, stagger: 0.1, delay: 0.2 });
+
+    // Fade up on scroll
+    gsap.utils.toArray('.fade-up').forEach(el => {
+      gsap.fromTo(el,
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1, y: 0, duration: 0.65, ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            toggleActions: 'play none none none'
+          }
+        }
+      );
+    });
+
+    // Scale in for bench cards
+    gsap.utils.toArray('.bench-card').forEach((el, i) => {
+      gsap.fromTo(el,
+        { opacity: 0, scale: 0.92 },
+        {
+          opacity: 1, scale: 1, duration: 0.5, delay: i * 0.1, ease: 'back.out(1.2)',
+          scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+
+    // Plano cards stagger
+    gsap.utils.toArray('.plano-card').forEach((el, i) => {
+      gsap.fromTo(el,
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1, y: 0, duration: 0.6, delay: i * 0.15, ease: 'power2.out',
+          scrollTrigger: { trigger: '#planos', start: 'top 80%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+
+    // Nav background on scroll
+    const nav = document.querySelector('nav');
+    ScrollTrigger.create({
+      start: 80,
+      onEnter: () => nav.style.boxShadow = '0 4px 20px rgba(16,42,67,0.08)',
+      onLeaveBack: () => nav.style.boxShadow = 'none'
+    });
+  </script>
+</body>
+</html>
